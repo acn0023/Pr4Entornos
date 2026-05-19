@@ -8,7 +8,9 @@ import java.util.ArrayList;
 
 /**
  *
- * @author Antonio
+ * @author Antonio y Jesus
+ * @version 1.0
+ * @since 2026
  */
 public class Cajero {
 
@@ -24,14 +26,26 @@ public class Cajero {
         this.ps = new ArrayList<>();
     }
 
+    /**
+     * Añadir producto a la cola
+     * @param p Producto a añadir
+     */
     public void ANADIRPRODUCTO(Producto p) {
         ps.add(p);
     }
 
+    /**
+     * Eliminar producto de la cola
+     * @param p Producto a eliminar
+     */
     public void eliminarProDUCTO(Producto p) {
         ps.remove(p);
     }
 
+    /**
+     * Generar factura y cobrar los productos
+     * 
+     */
     public void cobrar() {
         double subt = 0;
         for (Producto p : ps) {
@@ -55,6 +69,9 @@ public class Cajero {
         ps.clear();
     }
 
+    /**
+     * Cerrar caja y hacer un recuento de los productos de la lista
+     */
     public void cierreCaja() {
         double ivaRec = t - (t / (1 + 0.21));
         System.out.println("===== CIERRE DE CAJA =====");
